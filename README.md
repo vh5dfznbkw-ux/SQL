@@ -47,4 +47,41 @@ SELECT name, description FROM products WHERE category = 'Gifts'
 Я вставил пейлоуд в поле почты а пароль написал набор букв.
 Получается первой кавычкой мы закрываем ввод почты в базу данных дальше идёт условие или, получается у нас  идёт условия почта или истина, так как поле почты осталось пустое идёт истина, два тире делают остальной код комментарием в базе данных.
 
- 
+## GOBUSTER
+ Основные режимы работы
+• gobuster dir — перебор директорий и файлов (используется чаще всего).
+• gobuster dns — перебор поддоменов (например, dev.site.com, admin.site.com).
+• gobuster vhost — перебор виртуальных хостов.
+• gobuster fuzz — универсальный режим для фазз
+
+Базовые флаги (Параметры)
+• -u (URL) — адрес цели (например, http://localhost:3000).
+• -w (Wordlist) — абсолютный путь к файлу словаря.
+• -x (Extensions) — расширения файлов, которые нужно искать (например, -x php,html,txt,bak)
+
+Частая проблема.
+• Проблема: Gobuster заваливает терминал ложными результатами (пишет, что всё существует).
+• Флаг --exclude-length <длина> (или -b) — исключает из вывода ответы, длина которых совпадает с заглушкой (--exclude-length 9984).
+
+## Null Byte Attacks Explained
+Simple Example
+Suppose there is a file download feature that allows users to download files like this:
+```
+https://example.com/download.php?file=report.pdf
+```
+The application restricts access to only .pdf files by checking the file extension.
+
+Common Payloads
+Here are some commonly used null byte injection payloads:
+```
+/etc/passwd%00
+config.php%00.jpg
+admin%00.html
+../../../secret.txt%00
+user.php%00.png
+```
+These are usually URL-encoded (%00) or raw null characters (\0), depending on the context.
+В языках программирования (C, C++, а также старые версии PHP, Node.js, Java) этот символ означает «конец строки». Функции прекращают читать строку, как только встречают его.
+%2500
+
+
